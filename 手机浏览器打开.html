@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>温馨提示</title>
+    <style>
+        body { margin: 0; padding: 0; overflow: hidden; background: #f5f5f5; }
+        .tip-box {
+            position: fixed;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-family: "微软雅黑", sans-serif;
+            font-size: 14px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            animation: fade 8s forwards;
+            z-index: 9999;
+            max-width: 60vw;
+            text-align: center;
+            transform: translateX(-50%);
+        }
+        @keyframes fade {
+            0% { opacity: 0; transform: translate(-50%, 10px) scale(0.9); }
+            15% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+            80% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+            100% { opacity: 0; visibility: hidden; }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        const tips = [
+            '多喝水哦~ 身体才是革命的本钱',
+            '保持微笑呀 好运会悄悄靠近',
+            '每天都要元气满满 奔赴热爱',
+            '记得吃水果 补充维生素呀',
+            '保持好心情 烦恼都随风散',
+            '好好爱自己 才是终身浪漫的开始',
+            '早点休息 别让熬夜消耗青春',
+            '天冷了多穿衣服 别着凉呀',
+            '顺顺利利 万事皆得偿所愿',
+            '愿所有烦恼都消失 快乐常伴',
+            '偶尔放松下 别太累啦 你已经很棒了',
+            '今天也要对自己好一点 温柔以待',
+            '慢慢来 所有美好都在路上',
+            '别焦虑 生活是慢慢发光的过程',
+            '努力的你 值得所有温柔与幸运',
+            '生活虽平凡 但也藏着小美好',
+            '照顾好自己 比什么都重要'
+        ];
+        const colors = [
+            'lightpink', 'skyblue', 'lightgreen', 'lavender',
+            'lightyellow', 'plum', 'coral', 'bisque', 'aquamarine'
+        ];
+
+        function createTip() {
+            const tip = tips[Math.floor(Math.random() * tips.length)];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const x = Math.floor(Math.random() * 60) + 15;
+            const y = Math.floor(Math.random() * 85) + 5;
+
+            const box = document.createElement('div');
+            box.className = 'tip-box';
+            box.style.left = `${x}vw`;
+            box.style.top = `${y}vh`;
+            box.style.backgroundColor = color;
+            box.innerText = tip;
+            return box;
+        }
+
+        // 核心调整：循环次数从1→2，总提示框50个，总持续15秒
+        const totalTips = 25;
+        const interval = 300;
+        const repeatTimes = 2; // 新增1轮循环
+
+        for (let r = 0; r < repeatTimes; r++) {
+            for (let i = 0; i < totalTips; i++) {
+                const delay = r * totalTips * interval + i * interval;
+                setTimeout(() => {
+                    const tipBox = createTip();
+                    document.body.appendChild(tipBox);
+                }, delay);
+            }
+        }
+    </script>
+</body>
+</html>
